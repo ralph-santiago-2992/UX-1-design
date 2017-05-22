@@ -3,7 +3,7 @@ import _ from 'lodash';
 
 export default class Component extends React.Component {
   static contextTypes = {
-    history: PropTypes.object.isRequired,
+    history: PropTypes.object,
   };
 
   setStateAsync(state) {
