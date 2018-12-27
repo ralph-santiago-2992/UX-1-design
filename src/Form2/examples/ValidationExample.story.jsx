@@ -6,17 +6,27 @@ import Story from '../../Story';
 import createForm from '../createForm';
 import Input from '../controls/Input';
 import LightFormGroup from '../LightFormGroup';
+import DEV from '../../DEV';
+
 
 const ValidationExampleView = (props) => {
   const {
     handleSubmit,
+    isSubmitting,
     controls,
+    errors,
   } = props;
+  console.log({ props });
   return (
     <Form>
-      <Field {...controls.email} />
-      <Field {...controls.password} />
-      <Button onClick={handleSubmit}>SUBMIT</Button>
+      <Field {...controls.email} disabled={isSubmitting} />
+      <Field {...controls.password} disabled={isSubmitting} />
+      <Button onClick={handleSubmit} disabled={isSubmitting}>SUBMIT</Button>
+      <br />
+      <br />
+      <br />
+      props.errors:
+      <DEV json={errors} />
     </Form>
   );
 };
@@ -50,58 +60,13 @@ const ValidationExample = createForm({
   },
 });
 
-const ValidationExampleAsync = createForm({
-  view: ValidationExampleView,
-  FormGroup: LightFormGroup,
-  controls: {
-    email: {
-      title: 'email',
-      component: Input,
-      placeholder: 'email async placeholder',
-      type: 'text',
-      validator: {
-        asyncValidator: true,
-      },
-    },
-    password: {
-      title: 'password',
-      component: Input,
-      placeholder: 'password placeholder',
-      type: 'password',
-      validator: {
-        presence: {
-          allowEmpty: false,
-        },
-      },
-    },
-  },
-});
 
 module.exports = ({ storiesOf }) =>
   storiesOf('Form2', module)
-    .add('ValidationExample', () => {
+    .add('Validation with validate.js', () => {
       return (
         <Story>
           <ValidationExample
-            onSubmit={(values) => {
-              console.log({ values });
-            }}
-          />
-        </Story>
-      );
-    })
-    .add('ValidationExample Async', () => {
-      validate.validators.asyncValidator = (value) => {
-        return new validate.Promise(((resolve) => {
-          setTimeout(() => {
-            if (value === 'foo') resolve();
-            else resolve('is not foo');
-          }, 1000);
-        }));
-      };
-      return (
-        <Story>
-          <ValidationExampleAsync
             onSubmit={(values) => {
               console.log({ values });
             }}
