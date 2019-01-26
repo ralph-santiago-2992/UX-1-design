@@ -85,7 +85,7 @@ export const FormExample1 = createForm({
 
 export default ({ storiesOf }) =>
   storiesOf('Form2/examples', module)
-    .add('FormExample', () => {
+    .add('FormExample1', () => {
       return (
         <Story>
           <FormExample1 />
