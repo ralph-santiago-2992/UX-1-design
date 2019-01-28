@@ -42,6 +42,7 @@ class ListBody extends Component {
               onClick={() => listStore.fetchMore(-1)}
               disabled={listStore.loading}
               className={buttonStyles}
+              block
             >
               <If condition={listStore.loading}>
                 Loading
@@ -75,6 +76,7 @@ class ListBody extends Component {
               onClick={() => listStore.fetchMore(-1)}
               disabled={listStore.loading}
               className={buttonStyles}
+              block
             >
               <If condition={listStore.loading}>
                 Loading
