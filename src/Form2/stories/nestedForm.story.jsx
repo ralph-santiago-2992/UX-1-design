@@ -3,29 +3,11 @@ import { Form, Field } from 'formik';
 import Story from '../../Story';
 import createForm from '../createForm';
 import FormDebug from '../FormDebug';
-import OnChangeListener from '../OnChangeListener';
 
 import Input from '../controls/Input';
 import Select from '../controls/Select';
 import ArrayOf from '../controls/ArrayOf';
-
-
-const createNestedFormControl = Component => (props) => {
-  // {...props.controls.name}
-  const { form, field, ...otherProps } = props;
-  const { value } = field;
-  return (
-    <Component
-      // {...field}
-      {...otherProps}
-      initialValues={value}
-      onChange={(values) => {
-        console.log('onChange', values);
-        form.setFieldValue(field.name, values);
-      }}
-    />
-  );
-};
+import createNestedFormControl from '../createNestedFormControl';
 
 
 const EntityFormView = (props) => {
@@ -97,14 +79,14 @@ export default ({ storiesOf }) =>
   storiesOf('Form2/nestedForm', module)
     .add('EntityForm', () => {
       return (
-        <Story>
+        <Story devtools>
           <EntityForm />
         </Story>
       );
     })
     .add('ComplexForm', () => {
       return (
-        <Story>
+        <Story devtools>
           <ComplexForm />
         </Story>
       );
