@@ -1,7 +1,9 @@
 import React, { PureComponent } from 'react';
 import PropTypes from 'prop-types';
+import range from 'lodash/range';
+import GridBall from '../../atoms/GrigBall';
 
-import GridPulse from './BallGridPulse.styles';
+import Wrapper from './BallGridPulse.styles';
 
 class BallGridPulse extends PureComponent {
   static propTypes = {
@@ -15,17 +17,9 @@ class BallGridPulse extends PureComponent {
       color,
     } = this.props;
     return (
-      <GridPulse color={color}>
-        <div />
-        <div />
-        <div />
-        <div />
-        <div />
-        <div />
-        <div />
-        <div />
-        <div />
-      </GridPulse>
+      <Wrapper>
+        {range(9).map(i => <GridBall key={i} color={color} />)}
+      </Wrapper>
     );
   }
 }
