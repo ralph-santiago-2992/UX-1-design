@@ -19,31 +19,6 @@ function delay(interval, c, index) {
 function count(n = 9, start = 1) { // eslint-disable-line consistent-return
   const list = range(start, n).map(i => `
       &:nth-child(${i}) {
-        if (${i} === 1) {
-          top: 25px;
-          left: 0;
-        } else if (${i} === 2) {
-          top: 17px;
-          left: 17px;
-        } else if (${i} === 3) {
-          top: 0;
-          left: 25px;
-        } else if (${i} === 4) {
-          top: -17px;
-          left: 17px;
-        } else if (${i} === 5) {
-          top: -25px;
-          left: 0;
-        } else if (${i} === 6) {
-          top: -17px;
-          left: -17px;
-        } else if (${i} === 7) {
-          top: 0;
-          left: -25px;
-        } else if (${i} === 8) {
-          top: 17px;
-          left: -17px;
-        }
         animation: ${spin} 1s ${delay(0.12, n, i - 1)}s infinite linear;
       }
   `);
@@ -59,4 +34,36 @@ export default styled('div')`
   height: 15px;
   border-radius: 100%;
   margin: 2px;
+  &:nth-child(1) {
+    top: 25px;
+    left: 0;
+  }
+  &:nth-child(2) {
+    top: 17px;
+    left: 17px;
+  }
+  &:nth-child(3) {
+    top: 0;
+    left: 25px;
+  }
+  &:nth-child(4) {
+    top: -17px;
+    left: 17px;
+  }
+  &:nth-child(5) {
+    top: -25px;
+    left: 0;
+  }
+  &:nth-child(6) {
+    top: -17px;
+    left: -17px;
+  }
+  &:nth-child(7) {
+    top: 0;
+    left: -25px;
+  }
+  &:nth-child(8) {
+    top: 17px;
+    left: -17px;
+  }
 `;
