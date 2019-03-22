@@ -34,7 +34,7 @@ const ArrayOfForm = createForm({
       showRemoveButton: true,
       autoAddLastItem: true,
       maxCount: 5,
-      minCount: 4,
+      minCount: 2,
     },
     inputArray2: {
       title: 'inputArray2',
@@ -61,11 +61,11 @@ export default ({ storiesOf }) =>
         <Story>
           <ArrayOfForm
             initialValues={{
-              inputArray: [
-                111,
-                222,
-              ],
-            }}
+            inputArray: [
+              1122221,
+              222222,
+            ],
+          }}
           />
         </Story>
       );
