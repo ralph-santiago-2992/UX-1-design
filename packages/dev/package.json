@@ -29,8 +29,7 @@
     "mobx": "5.9.4",
     "mobx-react": "5.4.3",
     "mobx-react-devtools": "6.1.1",
-    "react": "^16.8.6",
-    "react-emotion": "9.2.12"
+    "react": "^16.8.6"
   },
   "peerDependencies": {
     "@lskjs/theme": "*",
@@ -40,7 +39,6 @@
     "mobx": "*",
     "mobx-react": "*",
     "mobx-react-devtools": "*",
-    "react": "*",
-    "react-emotion": "*"
+    "react": "*"
   }
 }
