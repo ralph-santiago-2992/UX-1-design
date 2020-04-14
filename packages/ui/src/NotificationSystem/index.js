@@ -1,1 +1,3 @@
-export { default } from './NotificationSystem';
+import NotificationSystem from '@lskjs/notification';
+
+export default NotificationSystem;
