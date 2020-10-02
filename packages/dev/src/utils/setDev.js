@@ -1,5 +1,5 @@
 /* eslint-disable no-nested-ternary */
-export default value => {
+export default (value) => {
   const bool = !!value;
   if (typeof window !== 'undefined') {
     window.__DEV__ = bool;
