@@ -26,7 +26,7 @@ const secondaryStyle = ({ theme }) => css`
 export default styled(Link)`
   text-decoration: underline;
   cursor: pointer;
-  ${props => {
+  ${(props) => {
     switch (props.bsStyle) {
       case 'primary':
         return primaryStyle;
