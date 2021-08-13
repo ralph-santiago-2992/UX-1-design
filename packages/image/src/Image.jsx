@@ -1,13 +1,13 @@
-import React, { PureComponent } from 'react';
-import PropTypes from 'prop-types';
-import ReactImageFallback from 'react-image-fallback';
 import Link from '@lskjs/link';
+import PropTypes from 'prop-types';
+import React, { PureComponent } from 'react';
+import ReactImageFallback from 'react-image-fallback';
 // import Img from './Image.styles';
 
 // const textSizeRatio = 3;
 const textSizePercent = 30;
 
-class Image extends PureComponent {
+export class Image extends PureComponent {
   getInnerStyle() {
     const {
       size,
@@ -76,7 +76,7 @@ class Image extends PureComponent {
     if (!placeholder) {
       placeholder = title
         .split(' ')
-        .map(s => s.charAt(0))
+        .map((s) => s.charAt(0))
         .join('')
         .substr(0, placeholderLimit);
     }
